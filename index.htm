@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة شخصية</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI', Tahoma, Arial;}
+body{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#fff;min-height:100vh;animation:fadeIn 1.2s ease-in;}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+header{padding:60px 20px;text-align:center;position:relative;}
+header h1{font-size:2.5rem;margin-bottom:10px;}
+header p{font-size:1.2rem;opacity:0.9;}
+#themeToggle{position:fixed;top:20px;right:20px;z-index:1000;padding:12px 16px;border-radius:12px;border:none;cursor:pointer;font-size:20px;background:rgba(0,0,0,0.4);color:#fff;transition:0.3s;}
+#themeToggle:hover{background:rgba(0,0,0,0.7);}
+.lang-dropdown{position:absolute;top:20px;left:20px;}
+.lang-dropdown select{padding:8px 12px;border-radius:8px;border:none;font-size:16px;cursor:pointer;background:rgba(0,0,0,0.4);color:#fff;transition:0.3s;}
+.lang-dropdown select:hover{background:rgba(0,0,0,0.7);}
+section{max-width:900px;margin:auto;padding:40px 20px;}
+.card{background:rgba(255,255,255,0.08);border-radius:16px;padding:30px;margin-bottom:30px;box-shadow:0 10px 30px rgba(0,0,0,0.3);animation:slideUp 0.8s ease;}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0;} to{transform:translateY(0);opacity:1;}}
+.card h2{margin-bottom:15px;color:#4fd1ff;}
+.skills,.projects,.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;margin-top:20px;}
+.skill,.project,.tool-btn,a{background:rgba(0,0,0,0.3);padding:15px;border-radius:12px;text-align:center;font-weight:bold;cursor:pointer;transition: transform 0.3s;text-decoration:none;display:inline-block;color:#fff;}
+.skill:hover,.project:hover,.tool-btn:hover,a:hover{transform:translateY(-6px);}
+.tool-btn{font-size:1.1rem;background:#4fd1ff;margin:5px;color:#000;}
+footer{text-align:center;padding:20px;opacity:0.7;font-size:0.9rem;}
+.review-section{margin-top:20px;}
+.review-section textarea{width:100%;height:80px;border-radius:12px;border:none;padding:10px;resize:none;margin-bottom:10px;}
+.review-section button{padding:10px 20px;border:none;border-radius:12px;cursor:pointer;background:#4fd1ff;color:#000;font-weight:bold;}
+.review-section ul{margin-top:15px;list-style:none;}
+.review-section li{background:rgba(0,0,0,0.3);margin-bottom:10px;padding:10px;border-radius:8px;}
+.rating{margin-top:10px;font-size:2rem;color:gold;}
+.star{cursor:pointer;transition:0.2s;}
+.star.hovered,.star.selected{color:orange;}
+@media(max-width:600px){header h1{font-size:2rem;}header p{font-size:1rem;}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="lang-dropdown">
+<select id="languageSelect" onchange="setLang(this.value)">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+</div>
+<h1 id="name">ياسر مفرح العنزي</h1>
+<p id="title">مطور برمجيات</p>
+</header>
+
+<button id="themeToggle">🌙</button>
+
+<section>
+
+<!-- عني -->
+<div class="card">
+<h2 id="aboutTitle">من أنا</h2>
+<p id="aboutText">اسمي ياسر مفرح العنزي، مطور برمجيات شغوف بالتقنية وبناء الحلول الذكية، أؤمن برؤية المملكة 2030.</p>
+<ul>
+<li id="age">العمر: 13</li>
+<li id="country">البلد: السعودية</li>
+<li id="school">المدرسة: الرسالة الأهلية النموذجية</li>
+</ul>
+</div>
+
+<!-- المهارات -->
+<div class="card">
+<h2 id="skillsTitle">المهارات البرمجية</h2>
+<div class="skills">
+<div class="skill">Java</div>
+<div class="skill">C</div>
+<div class="skill">C++</div>
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Python</div>
+<div class="skill">SQL</div>
+<div class="skill">PHP</div>
+<div class="skill">Git</div>
+<div class="skill" id="moreSkill">والمزيد</div>
+</div>
+</div>
+
+<!-- الأدوات -->
+<div class="card">
+<h2 id="toolsTitle">الأدوات المساعدة</h2>
+<a href="https://chat.openai.com/" target="_blank" class="tool-btn">ChatGPT</a>
+<a href="https://www.google.com/aclk?sa=L&ai=DChsSEwju252Vh5-SAxVbOQYAHWTRAL0YACICCAEQABoCd3M&ae=2&co=1&ase=2&gclid=CjwKCAiAssfLBhBDEiwAcLpwfmvUcFg5LKmeelfWB3tRV8KhmTPxYrkDQ9hpbmHr_Ydlg6cfAu3q6RoC7I8QAvD_BwE&cid=CAAS3QHkaF0JuEXEoyMWh21YqIWaFQRQN0dyIMHbRAMD6whH2_bo4hqAp6Y2DIbQrvvsiBERgOBz2YBUYelCpt8g0nIna1DAOtp2GjqBL5rBAXkUqSwy4DfiqY-j2957hb0r_OO_VHfgvvEJGmUczEu-eURX_tnejHEon-FKcE4g91d9N8kxRxoqgzM7q7mAALPjs7EhI29GFxW1ABEoKkPIdB3DYSTn4SCzw2bvcpUFuMs-fNlhCVdfXMimHFDBvCPWAKMM8EpanvpB6WPkRNYd0cA6_p9LrYwoqyibu5gfdQ&cce=2&category=acrcp_v1_71&sig=AOD64_2xbVHP8DcXBczscCJtNw95mU6soA&q&nis=4&adurl&ved=2ahUKEwi3pJeVh5-SAxVkNvsDHSwxJgkQ0Qx6BAgMEAE" target="_blank" class="tool-btn">Google Gemini</a>
+<a href="https://github.com/" target="_blank" class="tool-btn">GitHub</a>
+<a href="https://code.visualstudio.com/" target="_blank" class="tool-btn">Visual Studio Code</a>
+</div>
+
+<!-- المشاريع -->
+<div class="card">
+<h2 id="projectsTitle">المشاريع</h2>
+<div class="projects">
+
+<div class="project">
+<strong id="gameName">إنقاذ الطائرة باستخدام الأرقام</strong>
+<p id="gameDesc" style="font-size:0.9rem;margin-top:8px;">لعبة تعليمية تعتمد على الحساب الذهني</p>
+<a id="apkLink" href="https://mazn1416-design.github.io/plane-math-c/" target="_blank" style="display:block;width:100%;text-align:center;margin-top:10px;padding:16px;background:#000;color:#4fd1ff;font-size:1.05rem;font-weight:bold;border-radius:14px;text-decoration:none;">⬇️ تحميل اللعبة للجوال (APK)</a>
+<a id="browserLink" href="https://mazn1416-design.github.io/math-plane/" target="_blank" style="display:block;width:100%;text-align:center;margin-top:10px;padding:16px;background:#4fd1ff;color:#000;font-size:1.1rem;font-weight:bold;border-radius:14px;text-decoration:none;">▶️ اللعب من المتصفح</a>
+<a id="repoLink" href="https://github.com/mazn1416-design/math-plane.git" target="_blank" style="display:block;width:100%;text-align:center;margin-top:10px;padding:16px;background:#4fd1ff;color:#000;font-size:1.05rem;font-weight:bold;border-radius:14px;text-decoration:none;">تحميل كود المشروع</a>
+</div>
+
+<div class="project">
+<strong id="challengeTitle">تحدي الأرقام</strong>
+<p id="challengeDesc" style="font-size:0.9rem;margin-top:8px;">مشروع تعليمي آخر يعتمد على الحساب الذهني والتحدي</p>
+<a id="challengeBrowser" href="https://mazn1416-design.github.io/math" target="_blank" style="display:block;width:100%;text-align:center;margin-top:10px;padding:16px;background:#4fd1ff;color:#000;font-size:1.05rem;font-weight:bold;border-radius:14px;text-decoration:none;">▶️ اللعب من المتصفح</a>
+</div>
+
+</div>
+</div>
+
+<!-- الهدف والتقييم -->
+<div class="card">
+<h2 id="goalTitle">الهدف</h2>
+<p id="goalText">هدفي هو إنشاء تطبيقات ومواقع احترافية وسريعة ومتوافقة مع جميع الأجهزة.</p>
+<div class="rating" id="rating">
+  <span class="star" data-value="1">☆</span>
+  <span class="star" data-value="2">☆</span>
+  <span class="star" data-value="3">☆</span>
+  <span class="star" data-value="4">☆</span>
+  <span class="star" data-value="5">☆</span>
+</div>
+</div>
+
+<!-- قسم الآراء -->
+<div class="card review-section">
+<h2 id="reviewTitle">آراء الزوار</h2>
+<textarea id="reviewInput" placeholder="اكتب رأيك هنا..."></textarea>
+<button onclick="addReview()">إضافة رأي</button>
+<ul id="reviewList"></ul>
+</div>
+
+</section>
+
+<footer id="footer">© 2026 ياسر مفرح العنزي - جميع الحقوق محفوظة</footer>
+
+<script>
+// الثيم الليلي
+const btn=document.getElementById('themeToggle');
+let dark=true;
+btn.onclick=()=>{dark=!dark;document.body.style.background=dark?'linear-gradient(135deg,#0f2027,#203a43,#2c5364)':'linear-gradient(135deg,#f5f7fa,#c3cfe2)';document.body.style.color=dark?'#fff':'#000';btn.textContent=dark?'🌙':'☀️';};
+
+// الآراء
+function addReview(){
+    const input=document.getElementById('reviewInput');
+    if(input.value.trim()!==""){
+        const li=document.createElement('li');
+        li.innerText=input.value;
+        document.getElementById('reviewList').appendChild(li);
+        let reviews = JSON.parse(localStorage.getItem('reviews') || "[]");
+        reviews.push(input.value);
+        localStorage.setItem('reviews', JSON.stringify(reviews));
+        input.value="";
+    }
+}
+
+window.onload = ()=>{
+    let reviews = JSON.parse(localStorage.getItem('reviews') || "[]");
+    reviews.forEach(r=>{const li=document.createElement('li'); li.innerText=r; document.getElementById('reviewList').appendChild(li);});
+
+    // تهيئة النجوم
+    const stars = document.querySelectorAll(".star");
+    let currentRating = parseInt(localStorage.getItem("rating")) || 0;
+    function updateStars(rating){
+        stars.forEach(star=>{
+            const val=parseInt(star.getAttribute("data-value"));
+            star.classList.remove("selected");
+            if(val<=rating) star.classList.add("selected");
+        });
+    }
+    updateStars(currentRating);
+    stars.forEach(star=>{
+        star.addEventListener("mouseover",()=>{
+            const val=parseInt(star.getAttribute("data-value"));
+            stars.forEach(s=>{if(parseInt(s.getAttribute("data-value"))<=val)s.classList.add("hovered");else s.classList.remove("hovered");});
+        });
+        star.addEventListener("mouseout",()=>{stars.forEach(s=>s.classList.remove("hovered"));});
+        star.addEventListener("click",()=>{
+            currentRating = parseInt(star.getAttribute("data-value"));
+            localStorage.setItem("rating", currentRating);
+            updateStars(currentRating);
+        });
+    });
+};
+
+// اللغات
+const texts={
+ar:{ 
+name:"ياسر مفرح العنزي",
+title:"مطور برمجيات",
+aboutTitle:"من أنا",
+aboutText:"اسمي ياسر مفرح العنزي، مطور برمجيات شغوف بالتقنية وبناء الحلول الذكية، أؤمن برؤية المملكة 2030.",
+age:"العمر: 13",
+country:"البلد: السعودية",
+school:"المدرسة: الرسالة الأهلية النموذجية",
+skillsTitle:"المهارات البرمجية",
+moreSkill:"والمزيد",
+toolsTitle:"الأدوات المساعدة",
+projectsTitle:"المشاريع",
+gameName:"إنقاذ الطائرة باستخدام الأرقام",
+gameDesc:"لعبة تعليمية تعتمد على الحساب الذهني",
+apkText:"⬇️ تحميل اللعبة للجوال (APK)",
+browserText:"▶️ اللعب من المتصفح",
+repoText:"تحميل كود المشروع",
+challengeTitle:"تحدي الأرقام",
+challengeDesc:"مشروع تعليمي آخر يعتمد على الحساب الذهني والتحدي",
+challengeBrowser:"▶️ اللعب من المتصفح",
+goalTitle:"الهدف",
+goalText:"هدفي هو إنشاء تطبيقات ومواقع احترافية وسريعة ومتوافقة مع جميع الأجهزة.",
+reviewTitle:"آراء الزوار",
+reviewInputPlaceholder:"اكتب رأيك هنا...",
+reviewButton:"إضافة رأي",
+footer:"© 2026 ياسر مفرح العنزي - جميع الحقوق محفوظة"
+},
+en:{
+name:"Yasser Mufreh Alanazi",
+title:"Software Developer",
+aboutTitle:"About Me",
+aboutText:"My name is Yasser Mufreh Alanazi, a software developer passionate about technology and smart solutions, aligned with Saudi Vision 2030.",
+age:"Age: 13",
+country:"Country: Saudi Arabia",
+school:"School: Al-Risala National Model School",
+skillsTitle:"Programming Skills",
+moreSkill:"And More",
+toolsTitle:"Tools",
+projectsTitle:"Projects",
+gameName:"Save the Plane with Numbers",
+gameDesc:"An educational game based on mental arithmetic",
+apkText:"⬇️ Download APK",
+browserText:"▶️ Play in Browser",
+repoText:"Download Project Code",
+challengeTitle:"Numbers Challenge",
+challengeDesc:"An educational project based on mental arithmetic and challenges",
+challengeBrowser:"Play in Browser",
+goalTitle:"Goal",
+goalText:"My goal is to build professional, fast, and responsive applications.",
+reviewTitle:"Visitor Reviews",
+reviewInputPlaceholder:"Write your review here...",
+reviewButton:"Add Review",
+footer:"© 2026 Yasser Mufreh Alanazi - All rights reserved"
+}
+};
+
+function setLang(lang){
+const text=texts[lang]||texts['ar'];
+document.documentElement.lang=lang;
+document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+document.getElementById('name').innerText=text.name;
+document.getElementById('title').innerText=text.title;
+document.getElementById('aboutTitle').innerText=text.aboutTitle;
+document.getElementById('aboutText').innerText=text.aboutText;
+document.getElementById('age').innerText=text.age;
+document.getElementById('country').innerText=text.country;
+document.getElementById('school').innerText=text.school;
+document.getElementById('skillsTitle').innerText=text.skillsTitle;
+document.getElementById('moreSkill').innerText=text.moreSkill;
+document.getElementById('toolsTitle').innerText=text.toolsTitle;
+document.getElementById('projectsTitle').innerText=text.projectsTitle;
+document.getElementById('gameName').innerText=text.gameName;
+document.getElementById('gameDesc').innerText=text.gameDesc;
+document.getElementById('apkLink').innerText=text.apkText;
+document.getElementById('browserLink').innerText=text.browserText;
+document.getElementById('repoLink').innerText=text.repoText;
+document.getElementById('challengeTitle').innerText=text.challengeTitle;
+document.getElementById('challengeDesc').innerText=text.challengeDesc;
+document.getElementById('challengeBrowser').innerText=text.challengeBrowser;
+document.getElementById('goalTitle').innerText=text.goalTitle;
+document.getElementById('goalText').innerText=text.goalText;
+document.getElementById('reviewTitle').innerText=text.reviewTitle;
+document.getElementById('reviewInput').placeholder=text.reviewInputPlaceholder;
+document.querySelector('.review-section button').innerText=text.reviewButton;
+document.getElementById('footer').innerText=text.footer;
+}
+</script>
+
+</body>
+</html>
